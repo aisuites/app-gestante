@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>App Gestante - Fotos e memórias</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="card">
+        <div class="card-header">
+          <h1 class="card-title">Fotos da barriga & memórias</h1>
+          <p class="card-subtitle">
+            Acompanhe visualmente a sua gestação semana a semana.
+          </p>
+        </div>
+
+        <div class="section-title">Galeria</div>
+        {% if media %}
+        <div>
+          {% for item in media %}
+          <div class="list-item">
+            <strong>Semana {{ item.gestational_week|default:'?' }}</strong>
+            <p class="card-subtitle">{{ item.description }}</p>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="card-subtitle">Você ainda não adicionou fotos.</p>
+        {% endif %}
+
+        <div style="margin-top: 18px">
+          <button class="btn-primary">+ Nova foto (em breve)</button>
+          <a href="{% url 'home' %}">
+            <button class="btn-secondary" type="button">
+              Voltar para a home
+            </button>
+          </a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

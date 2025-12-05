@@ -1,0 +1,38 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+env/
+.venv/
+venv/
+ENV/
+ENV.bak/
+venv.bak/
+
+# Environment variables and local settings
+.env
+*.env
+.env.local
+
+# Build artifacts / logs
+*.log
+*.sqlite3
+.db/
+
+# Static asset build outputs
+staticfiles/
+media/
+
+# IDE / editor directories
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+Gemini_Generated_Image_o6da4yo6da4yo6da.png

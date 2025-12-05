@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>App Gestante - Contatos importantes</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="card">
+        <div class="card-header">
+          <h1 class="card-title">Contatos importantes</h1>
+          <p class="card-subtitle">
+            Deixe sempre à mão sua obstetra, maternidade e rede de apoio.
+          </p>
+        </div>
+
+        <div class="section-title">Sua rede</div>
+        {% if contacts %}
+        {% for contact in contacts %}
+        <div class="list-item">
+          <strong>{{ contact.name }}</strong>
+          <p class="card-subtitle">{{ contact.role_or_relationship }}</p>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="card-subtitle">Você ainda não adicionou contatos.</p>
+        {% endif %}
+
+        <div style="margin-top: 18px">
+          <button class="btn-primary">+ Novo contato (em breve)</button>
+          <button
+            class="btn-secondary"
+            type="button"
+            onclick="window.location.href='/home'"
+          >
+            Voltar para a home
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

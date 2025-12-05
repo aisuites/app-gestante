@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>App Gestante - Criar conta</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="card">
+        <div class="card-header">
+          <h1 class="card-title">Vamos começar sua jornada</h1>
+          <p class="card-subtitle">
+            Crie sua conta para acompanhar sua gestação, registrar exames e
+            sentimentos.
+          </p>
+        </div>
+        <form method="post" action="/onboarding">
+          <div class="form-group">
+            <label for="name">Nome completo</label>
+            <input id="name" name="name" type="text" required />
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Senha</label>
+            <input id="password" name="password" type="password" required />
+          </div>
+          <button class="btn-primary" type="submit">Criar conta</button>
+          <button
+            class="btn-secondary"
+            type="button"
+            onclick="window.location.href='/'"
+          >
+            Voltar
+          </button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>App Gestante - Exames</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="card">
+        <div class="card-header">
+          <h1 class="card-title">Exames</h1>
+          <p class="card-subtitle">
+            Organize ultrassons, exames de sangue e laudos em um só lugar.
+          </p>
+        </div>
+
+        <div class="section-title">Seus exames</div>
+        {% if exams %}
+        {% for exam in exams %}
+        <div class="list-item">
+          <strong>{{ exam.title }}</strong>
+          <p class="card-subtitle">{{ exam.exam_type }} - {{ exam.exam_date }}</p>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="card-subtitle">Você ainda não adicionou exames.</p>
+        {% endif %}
+
+        <div style="margin-top: 18px">
+          <button class="btn-primary">+ Novo exame (em breve)</button>
+          <a href="{% url 'home' %}">
+            <button class="btn-secondary" type="button">
+              Voltar para a home
+            </button>
+          </a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

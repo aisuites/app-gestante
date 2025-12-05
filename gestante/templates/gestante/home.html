@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Minha Gestação</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-main: #fdf8f7;
+      --primary: #e96c8a;
+      --primary-soft: rgba(233, 108, 138, 0.14);
+      --accent: #9f7aea;
+      --accent-soft: rgba(159, 122, 234, 0.12);
+      --text-main: #2d2435;
+      --text-soft: #7a6f84;
+      --card-bg: #ffffff;
+      --border-soft: #f0e3e5;
+      --shadow-soft: 0 14px 30px rgba(0, 0, 0, 0.06);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #ffe5ef 0, #fdf8f7 35%, #f5edf8 100%);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .viewport {
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .app-shell {
+      background: linear-gradient(180deg, #fefbfb 0%, #fdf8f7 40%, #fefbff 100%);
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 10px 10px;
+    }
+
+    .top-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px 6px;
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      box-shadow: 0 8px 18px rgba(233, 108, 138, 0.45);
+    }
+
+    .top-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .top-title span {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .top-title strong {
+      font-size: 15px;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .top-user-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+    }
+
+    .top-user-badge-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .app-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 4px 6px 8px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0,0,0,0.18) transparent;
+    }
+
+    .app-wrapper::-webkit-scrollbar {
+      width: 4px;
+    }
+    .app-wrapper::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .app-wrapper::-webkit-scrollbar-thumb {
+      background: rgba(0,0,0,0.18);
+      border-radius: 999px;
+    }
+
+    .app-inner {
+      padding: 8px 10px 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .main-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .col-left,
+    .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-top: 6px;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 600;
+      font-size: 16px;
+      box-shadow: 0 10px 20px rgba(233, 108, 138, 0.3);
+    }
+
+    .user-text small {
+      display: block;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .user-text strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--card-bg);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      color: var(--text-main);
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #ffcad8, #f39fbd, #9f7aea);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px 16px;
+      box-shadow: var(--shadow-soft);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.09);
+      top: -60px;
+      right: -40px;
+      filter: blur(1px);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      z-index: 1;
+      gap: 10px;
+    }
+
+    .hero-main {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      flex: 1;
+    }
+
+    .hero-text small {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+    }
+
+    .hero-text h1 {
+      font-size: 22px;
+      margin-top: 4px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .hero-text p {
+      font-size: 13px;
+      opacity: 0.95;
+      max-width: 260px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      font-size: 11px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hero-photo {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+      flex-shrink: 0;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-baby {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      font-size: 12px;
+    }
+
+    .hero-week {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .hero-week span {
+      font-size: 12px;
+      font-weight: 400;
+      opacity: 0.9;
+      margin-left: 2px;
+    }
+
+    .hero-baby small {
+      opacity: 0.85;
+      text-align: right;
+    }
+
+    .hero-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      position: relative;
+      z-index: 1;
+      flex-wrap: wrap;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+    }
+
+    .hero-btn {
+      border: none;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      background: #fff;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(255, 188, 208, 0.7);
+      white-space: nowrap;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 14px 2px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-main);
+    }
+
+    .section-title small {
+      font-size: 11px;
+      color: var(--text-soft);
+      font-weight: 400;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .quick-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 10px 10px 11px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.03);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .quick-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+    }
+
+    .quick-card:nth-child(1) .quick-icon { background: var(--primary-soft); color: var(--primary); }
+    .quick-card:nth-child(2) .quick-icon { background: var(--accent-soft); color: var(--accent); }
+    .quick-card:nth-child(3) .quick-icon { background: rgba(111, 196, 166, 0.14); color: #23a47c; }
+    .quick-card:nth-child(4) .quick-icon { background: rgba(255, 193, 7, 0.16); color: #e29c10; }
+
+    .quick-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .quick-desc {
+      font-size: 11px;
+      color: var(--text-soft);
+      line-height: 1.35;
+    }
+
+    .memory-gallery {
+      margin-top: 10px;
+      margin-bottom: 6px;
+    }
+
+    .memory-gallery h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .gallery-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .memory-card {
+      min-width: 120px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+      overflow: hidden;
+      border: 1px solid #f3e3e6;
+    }
+
+    .memory-card img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+    }
+
+    .memory-label {
+      display: block;
+      padding: 6px 8px;
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .timeline-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.03);
+      border: 1px solid var(--border-soft);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .timeline-header h3 {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .timeline-header button {
+      border: none;
+      background: transparent;
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .timeline-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .timeline-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary);
+      margin-top: 4px;
+      box-shadow: 0 0 0 4px rgba(233, 108, 138, 0.15);
+      flex-shrink: 0;
+    }
+
+    .timeline-content { flex: 1; }
+
+    .timeline-img {
+      width: 100%;
+      height: 90px;
+      border-radius: 14px;
+      object-fit: cover;
+      margin-bottom: 6px;
+    }
+
+    .timeline-title {
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .timeline-meta {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .content-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin: 4px -2px 0;
+    }
+
+    .content-card {
+      min-width: 200px;
+      background: linear-gradient(135deg, #fff7fa, #f4ebff);
+      border-radius: 18px;
+      padding: 8px 9px 10px;
+      font-size: 11px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .content-img {
+      width: 100%;
+      height: 80px;
+      border-radius: 14px;
+      object-fit: cover;
+      margin-bottom: 6px;
+    }
+
+    .content-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(233, 108, 138, 0.12);
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 500;
+      width: fit-content;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 14px;
+      width: 100%;
+      max-width: 480px;
+      padding: 0 16px;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .bottom-nav-inner {
+      pointer-events: auto;
+      background: #ffffff;
+      border-radius: 999px;
+      box-shadow: 0 18px 32px rgba(0, 0, 0, 0.14);
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #f1dde1;
+    }
+
+    .nav-item {
+      flex: 1;
+      text-align: center;
+      font-size: 10px;
+      color: var(--text-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-center-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 18px 30px rgba(233, 108, 138, 0.7);
+      margin-top: -20px;
+      cursor: pointer;
+      font-size: 24px;
+    }
+
+    @media (min-width: 769px) {
+      body {
+        padding: 16px 0;
+      }
+
+      .viewport {
+        padding: 0 16px;
+      }
+
+      .app-shell {
+        border-radius: 24px;
+        box-shadow:
+          0 24px 60px rgba(0, 0, 0, 0.18),
+          0 0 0 2px rgba(255, 255, 255, 0.8);
+        padding: 10px 14px 14px;
+      }
+
+      .top-bar {
+        display: flex;
+      }
+
+      header {
+        display: none;
+      }
+
+      .app-wrapper {
+        padding: 0 4px 0;
+      }
+
+      .app-inner {
+        padding: 8px 12px 16px;
+      }
+
+      .main-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+        gap: 18px;
+      }
+
+      .bottom-nav {
+        position: static;
+        transform: none;
+        width: 100%;
+        max-width: 420px;
+        margin: 12px auto 0;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <div class="app-shell">
+      <div class="top-bar">
+        <div class="top-bar-left">
+          <div class="top-logo">MG</div>
+          <div class="top-title">
+            <span>Minha Gestação</span>
+            <strong>Painel da mamãe</strong>
+          </div>
+        </div>
+        <div class="top-bar-right">
+          <div class="top-user-badge">
+            <div class="top-user-badge-avatar">{{ user_name|first|upper }}</div>
+            <span>{{ user_name }}</span>
+          </div>
+          <span>Semana {{ gestational_week }} • gestação</span>
+        </div>
+      </div>
+
+      <div class="app-wrapper">
+        <div class="app-inner">
+          <header>
+            <div class="user-info">
+              <div class="avatar">{{ user_name|first|upper }}</div>
+              <div class="user-text">
+                <small>Bem-vinda de volta</small>
+                <strong>{{ user_name }}</strong>
+              </div>
+            </div>
+            <div class="header-actions">
+              <button class="icon-btn" aria-label="Notificações">🔔</button>
+              <button class="icon-btn" aria-label="Configurações">⚙️</button>
+            </div>
+          </header>
+
+          <div class="main-grid">
+            <div class="col-left">
+              <section class="hero-card" aria-label="Resumo da gestação">
+                <div class="hero-top">
+                  <div class="hero-main">
+                    <div class="hero-text">
+                      <small>Sua gestação hoje</small>
+                      <h1>Oi, mamãe 💕</h1>
+                      <p>Vamos cuidar da sua saúde e guardar cada lembrança dessa jornada.</p>
+                      <div class="hero-badge">
+                        <span>🤰 gestação</span> • <span>DPP: {{ edd_date }}</span>
+                      </div>
+                    </div>
+                    <div class="hero-photo">
+                      <img src="https://images.pexels.com/photos/594421/pexels-photo-594421.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Mamãe grávida">
+                    </div>
+                  </div>
+                  <div class="hero-baby">
+                    <div class="hero-week">
+                      {{ gestational_week }}<span>sem</span>
+                    </div>
+                    <small>+ dias • bebê crescendo</small>
+                  </div>
+                </div>
+                <div class="hero-footer">
+                  <div class="hero-cta">
+                    <span>Próxima consulta</span>
+                    <strong>Em breve aqui no app</strong>
+                  </div>
+                  <button class="hero-btn">
+                    <span class="icon">＋</span>
+                    Novo registro
+                  </button>
+                </div>
+              </section>
+
+              <div class="section-title">
+                <span>Atalhos do seu dia</span>
+                <small>Toque para registrar ou acompanhar</small>
+              </div>
+
+              <section class="quick-actions" aria-label="Atalhos rápidos">
+                <a href="{% url 'exams_list' %}" class="quick-card" style="text-decoration:none; color:inherit;">
+                  <div class="quick-icon">🩺</div>
+                  <div class="quick-title">Exames &amp; laudos</div>
+                  <div class="quick-desc">Guarde seus exames e observações do pré-natal.</div>
+                </a>
+
+                <a href="{% url 'diary_list' %}" class="quick-card" style="text-decoration:none; color:inherit;">
+                  <div class="quick-icon">📝</div>
+                  <div class="quick-title">Diário da mamãe</div>
+                  <div class="quick-desc">Registre como você está se sentindo hoje.</div>
+                </a>
+
+                <a href="{% url 'media_gallery' %}" class="quick-card" style="text-decoration:none; color:inherit;">
+                  <div class="quick-icon">👣</div>
+                  <div class="quick-title">Chutes do bebê</div>
+                  <div class="quick-desc">Conte os movimentos e acompanhe a rotina dele.</div>
+                </a>
+
+                <a href="{% url 'media_gallery' %}" class="quick-card" style="text-decoration:none; color:inherit;">
+                  <div class="quick-icon">📚</div>
+                  <div class="quick-title">Conteúdos da semana</div>
+                  <div class="quick-desc">Saiba o que muda no seu corpo e no bebê.</div>
+                </a>
+              </section>
+
+              <section class="memory-gallery" aria-label="Memórias da gestação">
+                <h3>Suas memórias</h3>
+                <div class="gallery-row">
+                  <div class="memory-card">
+                    <img src="https://images.pexels.com/photos/3875207/pexels-photo-3875207.jpeg" alt="Ultrassom">
+                    <span class="memory-label">Ultrassom • 12 semanas</span>
+                  </div>
+                  <div class="memory-card">
+                    <img src="https://images.pexels.com/photos/132730/pexels-photo-132730.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Barriga da gestante">
+                    <span class="memory-label">Barriga • Hoje</span>
+                  </div>
+                  <div class="memory-card">
+                    <img src="https://images.pexels.com/photos/5428834/pexels-photo-5428834.jpeg" alt="Momento em família">
+                    <span class="memory-label">Momento em família</span>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div class="col-right">
+              <section class="timeline-card" aria-label="Últimos registros">
+                <div class="timeline-header">
+                  <h3>Últimos momentos salvos</h3>
+                  <button type="button">Ver todos</button>
+                </div>
+                <ul class="timeline-list">
+                  <li class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                      <img src="https://images.pexels.com/photos/7089320/pexels-photo-7089320.jpeg" class="timeline-img" alt="Ultrassom morfológico">
+                      <div class="timeline-title">Ultrassom morfológico</div>
+                      <div class="timeline-meta">Hoje • Tudo bem com o bebê 💗</div>
+                    </div>
+                  </li>
+                  <li class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                      <div class="timeline-title">Diário emocional</div>
+                      <div class="timeline-meta">Ontem • “Me senti mais tranquila e confiante.”</div>
+                    </div>
+                  </li>
+                  <li class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                      <div class="timeline-title">Sessão de chutes</div>
+                      <div class="timeline-meta">Seg • 10 chutes em 15 minutos</div>
+                    </div>
+                  </li>
+                </ul>
+              </section>
+
+              <div class="section-title">
+                <span>Para você nesta semana</span>
+                <small>Conteúdo rápido e confiável</small>
+              </div>
+
+              <section class="content-row" aria-label="Conteúdos da semana">
+                <article class="content-card">
+                  <img src="https://images.pexels.com/photos/5428833/pexels-photo-5428833.jpeg" class="content-img" alt="Gestante relaxando">
+                  <span class="content-tag">🤍 Corpo &amp; bebê</span>
+                  <strong>O que muda na semana {{ gestational_week }}?</strong>
+                  <span>Seu bebê está ouvindo mais os sons ao redor. Hora de conversar ainda mais com ele.</span>
+                </article>
+
+                <article class="content-card">
+                  <img src="https://images.pexels.com/photos/3738025/pexels-photo-3738025.jpeg" class="content-img" alt="Alimentação saudável">
+                  <span class="content-tag">🍽 Nutrição</span>
+                  <strong>Ferro e energia</strong>
+                  <span>Ideias de lanches ricos em ferro para manter seu corpo forte e bem nutrido.</span>
+                </article>
+
+                <article class="content-card">
+                  <img src="https://images.pexels.com/photos/3944149/pexels-photo-3944149.jpeg" class="content-img" alt="Alongamento para gestante">
+                  <span class="content-tag">💆‍♀️ Bem-estar</span>
+                  <strong>Alongamentos seguros</strong>
+                  <span>Sequência simples para aliviar costas e quadris em poucos minutos.</span>
+                </article>
+              </section>
+            </div>
+          </div>
+
+          <nav class="bottom-nav" aria-label="Navegação principal">
+            <div class="bottom-nav-inner">
+              <div class="nav-item active">
+                <span class="icon">🏠</span>
+                <span>Início</span>
+              </div>
+              <div class="nav-item">
+                <span class="icon">📊</span>
+                <span>Saúde</span>
+              </div>
+              <div class="nav-center-btn" aria-label="Adicionar novo registro">＋</div>
+              <div class="nav-item">
+                <span class="icon">📸</span>
+                <span>Memórias</span>
+              </div>
+              <div class="nav-item">
+                <span class="icon">👨‍👩‍👧</span>
+                <span>Rede</span>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

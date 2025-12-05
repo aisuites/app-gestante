@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Minha Gestação – Um lugar para viver a sua jornada</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fonte -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-main: #fdf8f7;
+      --primary: #e96c8a;
+      --primary-soft: rgba(233, 108, 138, 0.14);
+      --accent: #9f7aea;
+      --accent-soft: rgba(159, 122, 234, 0.12);
+      --text-main: #2d2435;
+      --text-soft: #7a6f84;
+      --card-bg: #ffffff;
+      --border-soft: #f0e3e5;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #ffe5ef 0, #fdf8f7 35%, #f5edf8 100%);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ===== SHELL GERAL ===== */
+    .landing-viewport {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .landing-shell {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 16px 24px;
+    }
+
+    /* ===== NAVBAR ===== */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 4px 10px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 600;
+      font-size: 16px;
+      box-shadow: 0 10px 24px rgba(233, 108, 138, 0.6);
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-logo-text strong {
+      font-size: 15px;
+    }
+
+    .nav-logo-text span {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .nav-center {
+      display: none; /* aparece no desktop */
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .nav-center a {
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-center a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.18s ease;
+    }
+
+    .nav-center a:hover::after {
+      width: 100%;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border-radius: var(--radius-pill);
+      padding: 8px 16px;
+      border: none;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      box-shadow: 0 12px 26px rgba(233, 108, 138, 0.6);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+      box-shadow: 0 6px 16px rgba(233, 108, 138, 0.7);
+    }
+
+    .btn-ghost:active {
+      transform: translateY(1px);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 40px 24px 60px;
+      border-radius: 32px;
+      background:
+        /*linear-gradient(to right, rgba(255,255,255,0.92), rgba(255,255,255,0.68), rgba(255,255,255,0.3)),*/
+        url('Gemini_Generated_Image_o6da4yo6da4yo6da.png');
+      background-size: cover;
+      background-position: center right;
+      background-repeat: no-repeat;
+      min-height: 480px;
+    }
+
+    .hero-content {
+      max-width: 520px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.7);
+      font-size: 11px;
+      color: var(--text-soft);
+      margin-bottom: 10px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.04);
+    }
+
+    .hero-kicker span.badge-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+    }
+
+    .hero-title {
+      font-size: 28px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-soft);
+      max-width: 420px;
+      margin-bottom: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .hero-note {
+      font-size: 11px;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-note-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    /* ===== BLOCO BENEFÍCIOS ===== */
+    .section {
+      padding: 28px 4px 10px;
+    }
+
+    .section-header {
+      margin-bottom: 14px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-soft);
+      max-width: 520px;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .benefit-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 12px 12px 13px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .benefit-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background: #fff5f7;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .benefit-content h3 {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .benefit-content p {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    /* ===== NOTÍCIAS / CONTEÚDO ===== */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .news-card {
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.03);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-image {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+    }
+
+    .news-body {
+      padding: 10px 12px 12px;
+      font-size: 12px;
+    }
+
+    .news-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(233,108,138,0.13);
+      color: var(--primary);
+      font-size: 10px;
+      margin-bottom: 6px;
+    }
+
+    .news-body h3 {
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .news-body p {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    .news-link {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ===== BLOCO EMOCIONAL ===== */
+    .emotional-block {
+      margin-top: 24px;
+      margin-bottom: 20px;
+      padding: 16px 14px;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, #ffe0ec 0, #fdefe9 38%, #f3e8ff 100%);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .emotional-text h2 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .emotional-text p {
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .emotional-quote {
+      font-size: 12px;
+      font-style: italic;
+      color: var(--text-main);
+      border-left: 3px solid rgba(233,108,138,0.5);
+      padding-left: 10px;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      border-top: 1px solid rgba(0,0,0,0.04);
+      padding-top: 12px;
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--text-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer small {
+      font-size: 11px;
+    }
+
+    .footer-warning {
+      font-size: 10px;
+      opacity: 0.9;
+      line-height: 1.4;
+    }
+
+    /* ===== RESPONSIVIDADE ===== */
+
+    @media (min-width: 768px) {
+      .landing-shell {
+        padding: 14px 24px 30px;
+      }
+
+      .nav-center {
+        display: flex;
+      }
+
+      .hero {
+        padding: 50px 40px 70px;
+        min-height: 520px;
+      }
+
+      .hero-title {
+        font-size: 36px;
+      }
+
+      .hero-subtitle {
+        font-size: 15px;
+      }
+
+      .benefits-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .news-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .emotional-block {
+        grid-template-columns: 1.4fr 1fr;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-right .btn-ghost {
+        padding: 6px 10px;
+      }
+
+      .hero {
+        padding: 28px 18px 40px;
+        background-position: center bottom;
+      }
+
+      .hero-title {
+        font-size: 26px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="landing-viewport">
+    <div class="landing-shell">
+      <!-- NAVBAR -->
+      <nav class="nav">
+        <div class="nav-left">
+          <div class="nav-logo-mark">MG</div>
+          <div class="nav-logo-text">
+            <strong>Minha Gestação</strong>
+            <span>Um lugar seguro para a sua jornada</span>
+          </div>
+        </div>
+
+        <div class="nav-center">
+          <a href="#sobre">Sobre</a>
+          <a href="#conteudos">Conteúdos</a>
+          <a href="#como-funciona">Como funciona</a>
+        </div>
+
+        <div class="nav-right">
+          <button class="btn btn-ghost">Entrar</button>
+          <button class="btn btn-primary">Criar minha jornada</button>
+        </div>
+      </nav>
+
+      <!-- HERO -->
+      <section class="hero" id="sobre">
+        <div class="hero-content">
+          <div class="hero-kicker">
+            <span class="badge-dot"></span>
+            Cuidado, informação e memória em um só lugar
+          </div>
+
+          <h1 class="hero-title">
+            Um aplicativo para <span class="highlight">cuidar da sua gestação</span> e guardar cada lembrança.
+          </h1>
+
+          <p class="hero-subtitle">
+            Aqui você encontra notícias confiáveis, espaço para registrar exames, sentimentos e fotos –
+            sem perder a leveza e a emoção desse momento.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary">Criar minha jornada</button>
+            <button class="btn btn-ghost">Explorar conteúdos</button>
+          </div>
+
+          <div class="hero-note">
+            <div class="hero-note-icon">❤️</div>
+            <span>Feito para gestantes que querem cuidar da saúde e da memória desse ciclo único.</span>
+          </div>
+        </div>
+      </section>
+
+
+
+      <!-- BENEFÍCIOS / COMO FUNCIONA -->
+      <section class="section" id="como-funciona">
+        <div class="section-header">
+          <div class="section-kicker">Como funciona</div>
+          <h2 class="section-title">Um espaço completo para saúde, informação e afeto.</h2>
+          <p class="section-sub">
+            Você cria seu perfil, informa em que momento da gestação está e, a partir daí,
+            acompanha tudo em um lugar só: exames, consultas, registros emocionais e notícias feitas para você.
+          </p>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <div class="benefit-icon">🩺</div>
+            <div class="benefit-content">
+              <h3>Saúde em foco</h3>
+              <p>Organize exames, consultas, sintomas e orientações do seu pré-natal de forma simples e acessível.</p>
+            </div>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon">👶</div>
+            <div class="benefit-content">
+              <h3>Seu bebê, semana a semana</h3>
+              <p>Conteúdos que acompanham a evolução do bebê, sempre respeitando as particularidades de cada gestação.</p>
+            </div>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon">📷</div>
+            <div class="benefit-content">
+              <h3>Memórias que ficam</h3>
+              <p>Registre fotos, relatos e momentos especiais em uma linha do tempo só sua, para revisitar quando quiser.</p>
+            </div>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon">💌</div>
+            <div class="benefit-content">
+              <h3>Conteúdos confiáveis</h3>
+              <p>Notícias e artigos selecionados com cuidado, para apoiar suas decisões e conversas com a equipe médica.</p>
+            </div>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon">👨‍👩‍👧</div>
+            <div class="benefit-content">
+              <h3>Rede de apoio</h3>
+              <p>Guarde contatos importantes: profissionais de saúde, maternidade, família e quem caminha com você.</p>
+            </div>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon">🧘‍♀️</div>
+            <div class="benefit-content">
+              <h3>Olhar para você</h3>
+              <p>Diários emocionais e lembretes de autocuidado para que você também seja prioridade nesse processo.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CONTEÚDOS / NOTÍCIAS -->
+      <section class="section" id="conteudos">
+        <div class="section-header">
+          <div class="section-kicker">Conteúdos para gestantes</div>
+          <h2 class="section-title">Informações que acolhem e orientam.</h2>
+          <p class="section-sub">
+            Mesmo sem cadastro, você pode acessar uma seleção de textos preparados para quem está esperando um bebê.
+          </p>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card">
+            <img src="https://images.pexels.com/photos/3875100/pexels-photo-3875100.jpeg?auto=compress&cs=tinysrgb&w=800" class="news-image" alt="Gestante sorrindo e segurando a barriga">
+            <div class="news-body">
+              <div class="news-tag">🤰 Primeiros meses</div>
+              <h3>Sinais do corpo: o que é comum no início da gestação?</h3>
+              <p>Entenda alguns sintomas frequentes e quando é importante conversar com a equipe médica.</p>
+              <a href="#" class="news-link">Ler artigo completo</a>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <img src="https://images.pexels.com/photos/5428027/pexels-photo-5428027.jpeg?auto=compress&cs=tinysrgb&w=800" class="news-image" alt="Mesa com alimentos saudáveis">
+            <div class="news-body">
+              <div class="news-tag">🥦 Alimentação</div>
+              <h3>Alimentação na gestação: mitos, cuidados e sugestões práticas</h3>
+              <p>Pequenas escolhas no dia a dia podem fazer diferença para você e para o bebê.</p>
+              <a href="#" class="news-link">Ver dicas de nutrição</a>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <img src="https://images.pexels.com/photos/3995922/pexels-photo-3995922.jpeg?auto=compress&cs=tinysrgb&w=800" class="news-image" alt="Gestante recebendo apoio do parceiro">
+            <div class="news-body">
+              <div class="news-tag">🧡 Emoções</div>
+              <h3>Medos, expectativas e ansiedade: falar também é cuidado</h3>
+              <p>Como acolher seus sentimentos e buscar apoio durante a gestação.</p>
+              <a href="#" class="news-link">Ler sobre saúde emocional</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- BLOCO EMOCIONAL -->
+      <section class="emotional-block">
+        <div class="emotional-text">
+          <h2>Cada batimento conta uma história.</h2>
+          <p>
+            Mais do que um app, Minha Gestação é um espaço para você se sentir acompanhada –
+            registrando o que importa e filtrando o que chega até você.
+          </p>
+        </div>
+        <div class="emotional-quote">
+          “Eu queria um lugar só meu, onde pudesse anotar exames, medos, conquistas e fotos da barriga.
+          Aqui, sinto que a minha gestação tem um diário vivo.” <br/>
+          <strong>— Ana, 30 anos, primeira gestação</strong>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <div class="footer-top">
+          <small>© Minha Gestação – 2025</small>
+          <div class="footer-links">
+            <a href="#">Política de privacidade</a>
+            <a href="#">Termos de uso</a>
+            <a href="#">Contato</a>
+          </div>
+        </div>
+        <p class="footer-warning">
+          Este aplicativo tem caráter informativo e de organização pessoal.
+          Ele não substitui acompanhamento médico, nutricional, psicológico ou de qualquer outro profissional de saúde.
+        </p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
